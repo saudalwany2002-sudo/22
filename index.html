@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Maha 🎂</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ffb199);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* Card */
+.card{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  width:90%;
+  max-width:380px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  z-index:2;
+  animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{color:#ff4d6d;margin-bottom:10px;}
+p{color:#555;font-size:16px;}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.05);background:#e63b5b;}
+
+.hidden{display:none;}
+
+#loveMsg{
+  font-size:18px;
+  margin-top:15px;
+  color:#ff4d6d;
+  animation:fadeIn .6s ease;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  color:rgba(255,77,109,0.4);
+  font-size:20px;
+  animation:float linear infinite;
+}
+
+/* Fireworks container */
+.fireworks{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:999;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(4+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- Card -->
+<div class="card">
+<h1>🎂 Happy Birthday Maha</h1>
+<p>You are the most beautiful part of my life 💕</p>
+
+<button onclick="showQuestion()">Open My Surprise 🎁</button>
+
+<div id="question" class="hidden">
+  <p style="margin-top:15px;">Will you stay with me forever? ❤️</p>
+  <button onclick="yesLove()">YES 😍</button>
+  <button onclick="noLove()">NO 😢</button>
+  <div id="loveMsg"></div>
+</div>
+</div>
+
+<!-- Fireworks container -->
+<div class="fireworks" id="fireworks"></div>
+
+<script>
+// Show Question
+function showQuestion(){
+  document.getElementById("question").classList.remove("hidden");
+}
+
+// Love responses
+function yesLove(){
+  document.getElementById("loveMsg").innerHTML =
+    "Yaaay 😍 I promise to love you forever Maha ❤️";
+  launchFireworks();
+}
+
+function noLove(){
+  document.getElementById("loveMsg").innerHTML =
+    "No option 😌 you are mine forever ❤️";
+  launchFireworks();
+}
+
+// Fireworks animation
+function launchFireworks(){
+  const fw = document.getElementById("fireworks");
+  for(let i=0;i<30;i++){
+    const particle = document.createElement("div");
+    particle.style.position="absolute";
+    particle.style.width="5px";
+    particle.style.height="5px";
+    particle.style.background="rgba(255,77,109,0.8)";
+    particle.style.borderRadius="50%";
+    particle.style.left=Math.random()*100+"%";
+    particle.style.top=Math.random()*100+"%";
+    particle.style.transform=`translate(-50%, -50%)`;
+    fw.appendChild(particle);
+    setTimeout(()=>particle.remove(),1000);
+  }
+}
+</script>
+</body>
+</html>
